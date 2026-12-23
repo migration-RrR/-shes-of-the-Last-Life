@@ -128,10 +128,6 @@
 @media (max-aspect-ratio:4/5){#ash-menu{justify-content:flex-start;padding-top:calc(env(safe-area-inset-top,0px) + 7vh)}.ash-btns{margin-top:auto}.ash-hint{margin-bottom:3.5vh}}
 @media (max-height:520px){#ash-menu{gap:10px}.ash-btn{height:36px}.ash-l1{font-size:clamp(40px,11vh,90px)}}
 @media (prefers-reduced-motion:reduce){#ash-root.ash-mi .ash-logo,#ash-root.ash-mi .ash-btns .ash-btn{animation:none}}
-
-/* --- ссылка на скачивание APK (в самом приложении скрыта, см. js/platform.js) --- */
-.ash-apk{position:absolute;right:12px;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:4;padding:7px 12px;white-space:nowrap;font:italic 400 12px/1 Georgia,serif;letter-spacing:.14em;color:#a89c78;text-decoration:none;text-shadow:0 1px 4px #000;background:rgba(0,0,0,.4);border:1px solid #5f5645;transition:color .2s,border-color .2s}
-.ash-apk:hover,.ash-apk:focus{color:#f0e4c0;border-color:#a89c78}
 </style></head><body>
 <div id="w"><canvas id="c"></canvas></div><canvas id="tx"></canvas>
 <div id="mn"></div>
@@ -4498,13 +4494,7 @@ startLoop();refresh();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{});
 })();
 </script>
-<script>// Внутри Android-приложения кнопка «Скачать APK» не нужна — прячем её.
-(function(){
-  var C=window.Capacitor;
-  if(C&&C.isNativePlatform&&C.isNativePlatform()){var a=document.getElementById('ash-apk');if(a)a.remove()}
-})();
-</script>
-<script>if(/\.github\.io$/.test(location.hostname)){var a=document.getElementById("ash-apk");if(a)a.href="https://github.com/"+location.hostname.split(".")[0]+"/"+location.pathname.split("/")[1]+"/releases/latest/download/ashes-of-the-last-life.apk"}</script><script>/* ===== Интерьеры: очаг таверны и витраж церкви ===== */
+<script>/* ===== Интерьеры: очаг таверны и витраж церкви ===== */
 (function(){
 const is=n=>loc===MID[n];
 const rg=(x,y,r,c,a)=>{const q=g.createRadialGradient(x,y,1,x,y,r);q.addColorStop(0,'rgba('+c+','+a+')');q.addColorStop(1,'rgba('+c+',0)');g.fillStyle=q;g.fillRect(x-r,y-r,r*2,r*2)};
